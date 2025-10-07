@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.5//EN"
+        "http://struts.apache.org/dtds/struts-2.5.dtd">
+<!-- 
+  - This file is included by the struts.xml file as an example
+  - of how to break up the configuration file into multiple files.
+-->
+<struts>
+    <package name="example" namespace="/example" extends="struts-default">
+
+        <default-action-ref name="Homepage" />
+
+        <action name="Homepage" class="usermanagement.example.HelloWorld">
+            <result>/WEB-INF/example/Homepage.jsp</result>
+        </action>
+
+        <action name="Login_*" method="{1}" class="usermanagement.example.Login">
+              <result name="input">/WEB-INF/example/Login.jsp</result>
+              <result type="redirectAction">Menupage</result>
+              <result name="FAILED" type="redirectAction">Errorpage</result>
+        </action>
+
+        <action name="*" class="usermanagement.example.ExampleSupport">
+            <result>/WEB-INF/example/{1}.jsp</result>
+        </action>
+
+        <!-- Add additional "example" package actions here. -->
+
+            <action name="Errorpage" class="usermanagement.example.ExampleSupport">
+                <result>/WEB-INF/example/Error.jsp</result>
+            </action>
+
+    </package>
+</struts>
