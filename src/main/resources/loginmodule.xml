@@ -30,6 +30,17 @@
             <action name="Errorpage" class="usermanagement.example.ExampleSupport">
                 <result>/WEB-INF/example/Error.jsp</result>
             </action>
+            
+            
+            <action name="Registration" method="register" class="usermanagement.example.Registration">
+              <result name="input">/WEB-INF/example/Registration.jsp</result>
+              <result type="redirectAction">Welcome</result>
+              <result name="FAILED" type="redirectAction">Errorpage</result>
+        </action>
+        
+		 <action name="listUsers" class="usermanagement.example.UserListAction" method="userlist">
+		    <result name="success">/WEB-INF/example/listUsers.jsp</result>
+		</action>
 
     </package>
 </struts>
